@@ -2,6 +2,7 @@
 
 const { Client } = require("pg");
 
+
 const SQL = `
 CREATE TABLE IF NOT EXISTS usernames (
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -12,14 +13,24 @@ INSERT INTO usernames (username)
 VALUES
   ('Bryan'),
   ('Odin'),
-  ('Damon');
+  ('Ültz');
 `;
 
 async function main() {
   console.log("seeding...");
-  const client = new Client({
-    connectionString: "postgresql://niklasultzhofer:SommernachtUeltz8%23@localhost:5432/top_users",
-  });
+    const client = new Client(
+    process.argv[2]
+      ? { connectionString: process.argv[2] }
+      : {
+          host: process.env.PGHOST,
+          user: process.env.PGUSER,
+          database: process.env.PGDATABASE,
+          port: process.env.PGPORT,
+          password: process.env.PGPASSWORD,
+        }
+  );
+
+  
   await client.connect();
   await client.query(SQL);
   await client.end();

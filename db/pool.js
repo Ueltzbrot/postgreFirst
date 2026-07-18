@@ -12,5 +12,9 @@ const { Pool } = require("pg");
 
 // Again, this should be read from an environment variable
 module.exports = new Pool({
-  connectionString: "postgresql://niklasultzhofer:SommernachtUeltz8%21@localhost:5432/top_users"
+  host: process.env.PGHOST,
+  user: process.env.PGUSER,
+  database: process.env.PGDATABASE,
+  password: process.env.PGPASSWORD,
+  port: process.env.PGPORT 
 });

@@ -14,6 +14,7 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 app.use("/", require("./routes/indexRouter"));
+app.use("/index/search", require("./routes/indexRouter"));
 app.use("/new", require("./routes/newRouter"));
 
 

@@ -6,5 +6,26 @@
 <body>
   <h1><%= title %></h1>
   <a href="/new">Add a new user</a>
+  <div>
+    <%if(users.length == 0){ %>
+      Bisher keine User!
+    <% } 
+    else {%>
+    <%users.forEach((user) => { %>
+      <div><%=user.username %> </div>
+
+
+
+    <% })} %>
+
+  </div>
+  <form action ="/index/search" method="get">
+
+    <label for="search">Search for User</label>
+    <input type="text" name="search" id="search">
+    <button type="submit">Search</button>
+
+  </form>
+  <button type="button" onclick ="window.location.href='/index/delete'">Alles löschen</button>
 </body>
 </html>
